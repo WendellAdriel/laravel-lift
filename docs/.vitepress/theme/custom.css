@@ -1,33 +1,287 @@
+/* Altitude: a dusk sky from indigo to rose, with soft glass panels. */
 :root {
-  --vp-font-family-base: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
-  --vp-font-family-mono: 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --vp-font-family-base: 'Sora', ui-sans-serif, system-ui, sans-serif;
+  --vp-font-family-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --vp-c-brand-1: #9f1239;
-  --vp-c-brand-2: #b51433;
-  --vp-c-brand-3: #f03e30;
-  --vp-c-brand-soft: rgba(181, 20, 51, 0.16);
+  --al-indigo: #1e1b4b;
+  --al-violet: #5b21b6;
+  --al-rose: #e11d48;
+  --al-rose-deep: #9f1239;
+  --al-dusk: linear-gradient(120deg, #1e1b4b 0%, #5b21b6 48%, #e11d48 100%);
+  --al-glass: rgba(255, 255, 255, 0.72);
+  --al-glass-border: rgba(30, 27, 75, 0.1);
+
+  --vp-c-brand-1: #be123c;
+  --vp-c-brand-2: #e11d48;
+  --vp-c-brand-3: #f43f5e;
+  --vp-c-brand-soft: rgba(225, 29, 72, 0.1);
+
+  --vp-c-bg: #faf8fd;
+  --vp-c-bg-alt: #f3effa;
+  --vp-c-bg-soft: #ede7f7;
+  --vp-c-divider: #e2daf0;
+  --vp-c-text-1: #1e1b4b;
+
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: var(--al-dusk);
+  --vp-home-hero-image-background-image: linear-gradient(160deg, rgba(91, 33, 182, 0.4), rgba(225, 29, 72, 0.45));
+  --vp-home-hero-image-filter: blur(72px);
+
+  --vp-button-brand-bg: var(--al-rose);
+  --vp-button-brand-hover-bg: #be123c;
+  --vp-button-brand-active-bg: var(--al-rose-deep);
+  --vp-button-alt-bg: rgba(91, 33, 182, 0.08);
+  --vp-button-alt-hover-bg: rgba(91, 33, 182, 0.14);
+  --vp-button-alt-text: var(--al-indigo);
+  --vp-button-alt-hover-text: var(--al-indigo);
+
+  --vp-custom-block-tip-bg: rgba(91, 33, 182, 0.08);
+  --vp-custom-block-tip-border: transparent;
 }
 
 .dark {
+  --al-dusk: linear-gradient(120deg, #a5b4fc 0%, #c084fc 45%, #fb7185 100%);
+  --al-glass: rgba(30, 27, 75, 0.45);
+  --al-glass-border: rgba(196, 181, 253, 0.14);
+
+  --vp-c-bg: #0f0d24;
+  --vp-c-bg-alt: #0b0a1b;
+  --vp-c-bg-soft: #17143a;
+  --vp-c-bg-elv: #17143a;
+  --vp-c-divider: #272352;
+  --vp-c-gutter: #070612;
+  --vp-c-text-1: #ede9fe;
+
   --vp-c-brand-1: #fb7185;
   --vp-c-brand-2: #f43f5e;
-  --vp-c-brand-3: #b51433;
-  --vp-c-brand-soft: rgba(244, 63, 94, 0.18);
+  --vp-c-brand-3: #e11d48;
+  --vp-c-brand-soft: rgba(251, 113, 133, 0.14);
+
+  --vp-button-brand-bg: #f43f5e;
+  --vp-button-brand-hover-bg: #fb7185;
+  --vp-button-brand-active-bg: #e11d48;
+  --vp-button-alt-bg: rgba(196, 181, 253, 0.1);
+  --vp-button-alt-hover-bg: rgba(196, 181, 253, 0.18);
+  --vp-button-alt-text: #ede9fe;
+  --vp-button-alt-hover-text: #ede9fe;
+
+  --vp-custom-block-tip-bg: rgba(196, 181, 253, 0.08);
+}
+
+/* The home page sits under a dusk glow that fades into the page. */
+.VPHome {
+  background:
+    radial-gradient(60% 40% at 80% 0%, rgba(225, 29, 72, 0.12), transparent 70%),
+    radial-gradient(50% 40% at 10% 10%, rgba(91, 33, 182, 0.12), transparent 70%);
+}
+
+.dark .VPHome {
+  background:
+    radial-gradient(60% 40% at 80% 0%, rgba(225, 29, 72, 0.18), transparent 70%),
+    radial-gradient(50% 40% at 10% 10%, rgba(91, 33, 182, 0.28), transparent 70%);
 }
 
 .vp-doc h1,
 .vp-doc h2,
 .vp-doc h3,
-.vp-doc h4,
-.vp-doc h5,
-.vp-doc h6 {
+.VPHero .name,
+.VPHero .text,
+.VPFeature .title {
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
 }
 
-.vp-doc code,
-.vp-doc pre,
-.vp-doc kbd,
-.vp-doc samp {
+.VPHero .name {
+  font-size: 60px;
+  line-height: 1.05;
+}
+
+.VPHero .text {
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+
+.VPHero .name,
+.VPHero .text {
+  text-wrap: balance;
+}
+
+/* Section titles get a short dusk bar above them. */
+.vp-doc h2 {
+  border-top: none;
+  position: relative;
+}
+
+.vp-doc h2::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 48px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--al-dusk);
+}
+
+/* Feature cards are glass panels lit from below by the horizon. */
+.VPHome .VPFeatures .VPFeature {
+  border: 1px solid var(--al-glass-border);
+  border-radius: 20px;
+  background:
+    linear-gradient(var(--al-glass), var(--al-glass)) padding-box,
+    linear-gradient(180deg, transparent 60%, rgba(225, 29, 72, 0.08)) padding-box;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 18px 40px -28px rgba(30, 27, 75, 0.45);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.VPHome .VPFeatures .VPFeature:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 26px 46px -28px rgba(159, 18, 57, 0.5);
+}
+
+.VPFeature .title {
+  font-size: 17px;
+}
+
+/* Tables float on the same glass. */
+.vp-doc table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--al-glass-border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.vp-doc th {
+  background: var(--vp-c-bg-soft);
+}
+
+.vp-doc td,
+.vp-doc th {
+  border: none;
+  border-top: 1px solid var(--al-glass-border);
+}
+
+.vp-doc tr:first-child th {
+  border-top: none;
+}
+
+.vp-doc :not(pre) > code {
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  border-radius: 6px;
+}
+
+/* The before and after strip under the hero. */
+.al-ascent {
+  max-width: 1152px;
+  margin: 8px auto 0;
+  padding: 0 24px 48px;
+}
+
+.al-ascent-label {
   font-family: var(--vp-font-family-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  background: var(--al-dusk);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
+  margin-bottom: 14px;
+}
+
+.al-ascent-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 20px;
+}
+
+.al-ascent-card {
+  margin: 0;
+  min-width: 0;
+  padding: 20px 22px 22px;
+  border: 1px solid var(--al-glass-border);
+  border-radius: 20px;
+  background: var(--vp-c-bg-alt);
+}
+
+/* The Lift card sits higher and catches the dusk light on its border. */
+.al-ascent-card.is-lifted {
+  transform: translateY(-28px);
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--vp-c-bg), var(--vp-c-bg)) padding-box,
+    var(--al-dusk) border-box;
+  box-shadow: 0 30px 50px -30px rgba(159, 18, 57, 0.55);
+}
+
+.al-ascent-card figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-weight: 700;
+}
+
+.al-ascent-card figcaption em {
+  font-family: var(--vp-font-family-mono);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  color: var(--vp-c-text-2);
+}
+
+.al-ascent pre {
+  margin: 0;
+  overflow-x: auto;
+}
+
+.al-ascent code {
+  font-family: var(--vp-font-family-mono);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--vp-c-text-1);
+}
+
+.al-ascent-card:not(.is-lifted) code {
+  color: var(--vp-c-text-2);
+}
+
+.al-ascent-arrow {
+  align-self: center;
+  font-size: 34px;
+  background: var(--al-dusk);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (max-width: 768px) {
+  .al-ascent-row {
+    grid-template-columns: 1fr;
+  }
+
+  .al-ascent-card.is-lifted {
+    transform: none;
+  }
+
+  .al-ascent-arrow {
+    justify-self: center;
+    transform: rotate(45deg);
+  }
+
+  .VPHero .name {
+    font-size: 42px;
+  }
+}
+
+/* PHP reads better without arrow ligatures. */
+code,
+pre {
+  font-variant-ligatures: none;
 }

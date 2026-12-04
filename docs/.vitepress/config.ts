@@ -10,9 +10,13 @@ export default defineConfig({
   description,
   base,
   head: [
+    ['link', { rel: 'icon', href: `${base}favicon.ico`, sizes: '48x48' }],
+    ['link', { rel: 'icon', type: 'image/png', href: `${base}favicon-32x32.png`, sizes: '32x32' }],
+    ['link', { rel: 'apple-touch-icon', href: `${base}apple-touch-icon.png` }],
+    ['meta', { name: 'theme-color', content: '#1e1b4b' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
     ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
-    ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Cascadia+Code:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap' }],
+    ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:title', content: 'Lift for Laravel' }],
     ['meta', { property: 'og:description', content: description }],
@@ -24,13 +28,19 @@ export default defineConfig({
   ],
   markdown: {
     theme: {
-      light: 'catppuccin-latte',
-      dark: 'catppuccin-mocha',
+      light: 'rose-pine-dawn',
+      dark: 'rose-pine-moon',
     },
   },
   themeConfig: {
+    logo: '/icon.png',
+    nav: [
+      { text: 'Guide', link: '/getting-started/installation' },
+      { text: 'Attributes', link: '/attributes/cast' },
+      { text: 'Methods', link: '/methods/castandcreate' },
+    ],
     sidebar: [
-      { text: 'Overview', link: '/' },
+      { text: 'Overview', link: '/overview' },
       {
         text: 'Getting Started',
         items: [
