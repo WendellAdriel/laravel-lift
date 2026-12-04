@@ -2,9 +2,12 @@
 
 declare(strict_types=1);
 
+// The command stamps the file name with the current second, so the clock must not move during a test.
+beforeEach(fn () => $this->freezeTime());
+
 describe('CREATE TABLE', function () {
     it('generates a migration file for a model', function () {
-        $migrationClass = database_path('migrations/' . date('Y_m_d_His') . '_create_users_migration_table.php');
+        $migrationClass = database_path('migrations/' . now()->format('Y_m_d_His') . '_create_users_migration_table.php');
 
         $this->artisan('lift:migration UserMigration --namespace=Tests\\\Datasets')
             ->assertExitCode(0);
@@ -15,7 +18,7 @@ describe('CREATE TABLE', function () {
     });
 
     it('generates a migration file for a model if namespace ends with slash', function () {
-        $migrationClass = database_path('migrations/' . date('Y_m_d_His') . '_create_users_migration_table.php');
+        $migrationClass = database_path('migrations/' . now()->format('Y_m_d_His') . '_create_users_migration_table.php');
 
         $this->artisan('lift:migration UserMigration --namespace=Tests\\\Datasets\\')
             ->assertExitCode(0);
@@ -28,7 +31,7 @@ describe('CREATE TABLE', function () {
 
 describe('UPDATE TABLE', function () {
     it('generates a migration file for a model adding and dropping columns', function () {
-        $migrationClass = database_path('migrations/' . date('Y_m_d_His') . '_update_users_migrated_table.php');
+        $migrationClass = database_path('migrations/' . now()->format('Y_m_d_His') . '_update_users_migrated_table.php');
 
         $this->artisan('lift:migration UserMigratedUpdateTable --namespace=Tests\\\Datasets')
             ->assertExitCode(0);
@@ -39,7 +42,7 @@ describe('UPDATE TABLE', function () {
     });
 
     it('generates a migration file for a model adding and dropping columns if namespace ends with slash', function () {
-        $migrationClass = database_path('migrations/' . date('Y_m_d_His') . '_update_users_migrated_table.php');
+        $migrationClass = database_path('migrations/' . now()->format('Y_m_d_His') . '_update_users_migrated_table.php');
 
         $this->artisan('lift:migration UserMigratedUpdateTable --namespace=Tests\\\Datasets\\')
             ->assertExitCode(0);
