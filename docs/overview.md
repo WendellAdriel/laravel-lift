@@ -1,8 +1,8 @@
 <div align="center">
-    <img src="/laravel-lift-banner.png" alt="Lift for Laravel" style="width: 520px; max-width: 100%; height: auto; margin-bottom: 2rem;">
+    <img src="/laravel-lift-banner.png" alt="Lift for Laravel PHP" style="width: 520px; max-width: 100%; height: auto; margin-bottom: 2rem;">
 </div>
 
-# Lift for Laravel
+# Lift for Laravel PHP
 
 - [Introduction](#introduction)
 - [Why use Lift](#why-use-lift)

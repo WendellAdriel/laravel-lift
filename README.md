@@ -2,9 +2,9 @@
 > **This is an experimental package!**
 
 <div align="center">
-    <img src="https://github.com/wendelladriel/laravel-lift/raw/main/docs/public/icon.png" alt="Lift for Laravel" height="160"/>
+    <img src="https://github.com/wendelladriel/laravel-lift/raw/main/docs/public/icon.png" alt="Lift for Laravel PHP" height="160"/>
     <p>
-        <h1>🏋️ Lift for Laravel</h1>
+        <h1>🏋️ Lift for Laravel PHP</h1>
         Take your Eloquent Models to the next level
     </p>
 </div>

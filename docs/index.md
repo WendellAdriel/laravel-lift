@@ -2,12 +2,12 @@
 layout: home
 
 hero:
-  name: Lift for Laravel
+  name: Lift for Laravel PHP
   text: Take your Eloquent Models to the next level
   tagline: Describe casts, fillable fields, validation, relationships, and events with PHP attributes on typed public properties, right where your editor can see them.
   image:
     src: /hero.webp
-    alt: Lift for Laravel
+    alt: Lift for Laravel PHP
   actions:
     - theme: brand
       text: Get started
