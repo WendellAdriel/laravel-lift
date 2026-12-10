@@ -6,7 +6,7 @@ const siteUrl = 'https://laravel-lift.wendelladriel.com'
 const description = 'Take your Eloquent Models to the next level'
 
 export default defineConfig({
-  title: 'Lift',
+  title: 'Lift for Laravel PHP',
   description,
   base,
   head: [
