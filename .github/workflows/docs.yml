@@ -7,6 +7,7 @@ on:
     paths:
       - docs/**
       - package.json
+      - package-lock.json
       - .github/workflows/docs.yml
 
 permissions:
@@ -32,7 +33,7 @@ jobs:
           node-version: 24
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Configure Pages
         id: pages
